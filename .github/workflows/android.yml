@@ -16,11 +16,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      # The Android command-line tools need JDK 17...
+      - name: Setup Java 17 (for sdkmanager)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 11
+          java-version: 17
 
       - name: Setup Haxe
         uses: krdlab/setup-haxe@v1
@@ -34,6 +35,13 @@ jobs:
         run: |
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platforms;android-29" "build-tools;29.0.3" "ndk;21.4.7075529"
+
+      # ...but lime's Android (Gradle) build is run with JDK 11
+      - name: Setup Java 11 (for lime / gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
 
       - name: Install Haxe libraries
         run: |
