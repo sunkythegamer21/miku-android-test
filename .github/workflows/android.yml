@@ -70,17 +70,11 @@ jobs:
       - name: Build APK
         run: haxelib run lime build android -release -arm64
 
-      - name: Sign APK
+      - name: Collect APK
         run: |
           APK=$(find export -name "*.apk" | head -n 1)
           echo "Built: $APK"
-          keytool -genkeypair -keystore debug.keystore -storepass android -keypass android \
-            -alias key -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
-          BT="$ANDROID_HOME/build-tools/29.0.3"
-          "$BT/zipalign" -p -f 4 "$APK" aligned.apk
-          "$BT/apksigner" sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
-            --out Miku-Android.apk aligned.apk
+          cp "$APK" Miku-Android.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
