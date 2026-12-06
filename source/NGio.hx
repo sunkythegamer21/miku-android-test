@@ -1,3 +1,21 @@
+#if MOBILE_UI
+package;
+
+/**
+ * Newgrounds is not available on mobile: the original NGio targets an old version of the
+ * `newgrounds` library. This stub keeps the calls in Highscore / FPSPLUSOPTION compiling.
+ */
+class NGio
+{
+	public static var isLoggedIn:Bool = false;
+
+	public static function postScore(score:Int = 0, song:String):Void {}
+
+	public static function logEvent(event:String):Void {}
+
+	public static function unlockMedal(id:Int):Void {}
+}
+#else
 package;
 
 import flixel.FlxG;
@@ -198,3 +216,5 @@ class NGio
 		}
 	}
 }
+
+#end
