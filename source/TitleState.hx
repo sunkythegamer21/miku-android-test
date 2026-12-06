@@ -1,6 +1,6 @@
 package;
 
-#if sys
+#if desktop
 import smTools.SMFile;
 #end
 import flixel.FlxG;
@@ -65,7 +65,7 @@ class TitleState extends MusicBeatState
 	{
 		
 		
-		#if sys
+		#if desktop
 		if (!sys.FileSystem.exists(Sys.getCwd() + "/assets/replays"))
 			sys.FileSystem.createDirectory(Sys.getCwd() + "/assets/replays");
 		#end
@@ -88,7 +88,7 @@ class TitleState extends MusicBeatState
 
 		curWacky = FlxG.random.getObject(getIntroTextShit());
 
-		#if !desktop
+		#if html5
 		FlxG.resetGame();
 		#end 
 

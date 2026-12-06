@@ -28,7 +28,11 @@ class MikuOptions extends MusicBeatState
     'Toggle counting pressing a directional input when no arrow is there as a miss.',
     'Changes the FPS Limit of the game.',
     'Preloads character bitmapdata for faster startup(Increases RAM usage).',
+    #if MOBILE_UI
+    'Size, opacity, layout and vibration of the on-screen controls.'
+    #else
     'Change the keybinds, press ENTER to change them.'
+    #end
     ];
     var coolText:FlxTypeText;
     
@@ -39,7 +43,11 @@ class MikuOptions extends MusicBeatState
     'Ghost Tapping',
     'FPS Limit',
     'Preload Chars',
+    #if MOBILE_UI
+    'Mobile Controls'
+    #else
     'Change Binds'
+    #end
     ];
     var settingsBlocks:Array<OptionBar> = [];
     var infoBox:FlxSprite;
@@ -169,8 +177,13 @@ class MikuOptions extends MusicBeatState
     }
 
 
+    #if MOBILE_UI
+    if (FlxG.keys.justPressed.ENTER && settings[curSelected] == 'Mobile Controls')
+        FlxG.switchState(new touch.TouchOptionsState());
+    #else
     if (FlxG.keys.justPressed.ENTER && settings[curSelected] == 'Change Binds')
         openSubState(new KeyBindMenu());
+    #end
     
 
     }

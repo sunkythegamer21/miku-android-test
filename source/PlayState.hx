@@ -2,7 +2,7 @@ package;
 
 import Song.Event;
 import openfl.media.Sound;
-#if sys
+#if desktop
 import sys.io.File;
 import smTools.SMFile;
 #end
@@ -13,7 +13,7 @@ import openfl.ui.Keyboard;
 import openfl.events.KeyboardEvent;
 import Replay.Ana;
 import Replay.Analysis;
-#if cpp
+#if desktop
 import webm.WebmPlayer;
 #end
 import flixel.input.keyboard.FlxKey;
@@ -123,7 +123,7 @@ class PlayState extends MusicBeatState
 	private var vocals:FlxSound;
 
 	public static var isSM:Bool = false;
-	#if sys
+	#if desktop
 	public static var sm:SMFile;
 	public static var pathToSm:String;
 	#end
@@ -1783,7 +1783,7 @@ class PlayState extends MusicBeatState
 
 		if (!paused)
 		{
-			#if sys
+			#if desktop
 			if (!isStoryMode && isSM)
 			{
 				trace("Loading " + pathToSm + "/" + sm.header.MUSIC);
@@ -1890,7 +1890,7 @@ class PlayState extends MusicBeatState
 
 		curSong = songData.song;
 
-		#if sys
+		#if desktop
 		if (SONG.needsVoices && !isSM)
 			vocals = new FlxSound().loadEmbedded(Paths.voices(PlayState.SONG.song));
 		else
@@ -1930,7 +1930,7 @@ class PlayState extends MusicBeatState
 
 		var songPath = 'assets/data/' + songLowercase + '/';
 		
-		#if sys
+		#if desktop
 		if (isSM && !isStoryMode)
 			songPath = pathToSm;
 		#end
@@ -2505,7 +2505,7 @@ class PlayState extends MusicBeatState
 			{
 				GlobalVideo.get().stop();
 				remove(videoSprite);
-				#if sys
+				#if desktop
 				FlxG.stage.window.onFocusOut.remove(focusOut);
 				FlxG.stage.window.onFocusIn.remove(focusIn);
 				#end
@@ -4063,7 +4063,7 @@ class PlayState extends MusicBeatState
 
 	public function backgroundVideo(source:String) // for background videos
 	{
-		#if cpp
+		#if desktop
 		useVideo = true;
 
 		FlxG.stage.window.onFocusOut.add(focusOut);

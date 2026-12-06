@@ -7,7 +7,9 @@ import openfl.events.Event;
 import openfl.media.Video;
 import openfl.net.NetConnection;
 import openfl.net.NetStream;
+#if desktop
 import vlc.VlcBitmap;
+#end
 import Controls.Control;
 import flixel.util.FlxTimer;
 import flixel.FlxSprite;
@@ -63,7 +65,7 @@ class MP4Handler
 		nc.addEventListener("netStatus", netConnection_onNetStatus);
 
 		netStream.play(path);
-		#else
+		#elseif desktop
 		finishCallback = callback;
 
 		vlcBitmap = new VlcBitmap();
@@ -97,6 +99,15 @@ class MP4Handler
 	
 			sprite = outputTo;
 		}
+		#else
+		// Mobile: there is no libVLC / webm backend yet, so cutscene videos are skipped
+		// and the game continues straight to the next state.
+		finishCallback = callback;
+		trace("Video playback is not supported on mobile yet, skipping: " + path);
+		if (callback != null)
+			LoadingState.loadAndSwitchState(callback);
+		else
+			LoadingState.loadAndSwitchState(new MainMenuState());
 		#end
 	}
 

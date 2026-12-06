@@ -1,0 +1,79 @@
+name: Android Build
+
+# Builds an installable APK of the mod. Run it from the "Actions" tab ("Run workflow"),
+# or it runs automatically on every push to the android-port branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [android-port]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
+
+      - name: Setup Haxe
+        uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: 4.2.5
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform and NDK
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-29" "build-tools;29.0.3" "ndk;21.4.7075529"
+
+      - name: Install Haxe libraries
+        run: |
+          haxelib setup ~/haxelib
+          haxelib install hxcpp --quiet
+          haxelib install lime 8.0.1 --quiet
+          haxelib install openfl 9.2.1 --quiet
+          haxelib install flixel 4.11.0 --quiet
+          haxelib install flixel-addons 2.11.0 --quiet
+          haxelib install flixel-ui 2.4.0 --quiet
+          haxelib install hscript 2.5.0 --quiet
+          haxelib install actuate 1.9.0 --quiet
+          haxelib install newgrounds --quiet
+          haxelib list
+
+      - name: Configure lime for Android
+        run: |
+          haxelib run lime setup -alias -y
+          haxelib run lime config ANDROID_SDK "$ANDROID_HOME"
+          haxelib run lime config ANDROID_NDK_ROOT "$ANDROID_HOME/ndk/21.4.7075529"
+          haxelib run lime config JAVA_HOME "$JAVA_HOME"
+          haxelib run lime config ANDROID_SETUP true
+
+      - name: Build APK
+        run: haxelib run lime build android -release -arm64
+
+      - name: Sign APK
+        run: |
+          APK=$(find export -name "*.apk" | head -n 1)
+          echo "Built: $APK"
+          keytool -genkeypair -keystore debug.keystore -storepass android -keypass android \
+            -alias key -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+          BT="$ANDROID_HOME/build-tools/29.0.3"
+          "$BT/zipalign" -p -f 4 "$APK" aligned.apk
+          "$BT/apksigner" sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
+            --out Miku-Android.apk aligned.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Miku-Android
+          path: Miku-Android.apk

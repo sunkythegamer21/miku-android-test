@@ -1,6 +1,6 @@
 package;
 import haxe.Exception;
-#if sys
+#if desktop
 import smTools.SMFile;
 import sys.FileSystem;
 import sys.io.File;
@@ -238,7 +238,7 @@ class ResultsScreen extends FlxSubState
 			Highscore.saveCombo(songHighscore, Ratings.GenerateLetterRank(PlayState.instance.accuracy),PlayState.storyDifficulty);
 			#end
 
-            #if sys
+            #if desktop
             if (PlayState.rep.replay.sm)
                 if (!FileSystem.exists(StringTools.replace(PlayState.rep.replay.chartPath,"converted.json","")))
                 {
@@ -249,7 +249,7 @@ class ResultsScreen extends FlxSubState
 
             var poop = "";
 
-            #if sys
+            #if desktop
             if (PlayState.isSM)
             {
                 poop = File.getContent(PlayState.rep.replay.chartPath);

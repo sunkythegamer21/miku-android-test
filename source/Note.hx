@@ -84,7 +84,7 @@ class Note extends FlxSprite
 		{
 			this.strumTime = strumTime;
 			rStrumTime = strumTime - (FlxG.save.data.offset + PlayState.songOffset);
-			#if sys
+			#if desktop
 			if (PlayState.isSM)
 			{
 				rStrumTime = Math.round(rStrumTime + Std.parseFloat(PlayState.sm.header.OFFSET));

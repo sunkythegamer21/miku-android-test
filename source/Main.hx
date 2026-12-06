@@ -94,10 +94,14 @@ class Main extends Sprite
 		 
 		#end
 
-		#if !mobile
+		// The FPS counter is also created on mobile (PlayState reads getFPS() for the camera lerp),
+		// it is just hidden unless the player enables it.
 		fpsCounter = new FPS(10, 3, 0xFFFFFF);
 		addChild(fpsCounter);
-		toggleFPS(FlxG.save.data.fps);
+		toggleFPS(FlxG.save.data != null && FlxG.save.data.fps == true);
+
+		#if MOBILE_UI
+		touch.TouchControls.init();
 		#end
 	}
 

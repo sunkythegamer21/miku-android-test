@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<project xmlns="http://lime.software/project/1.0.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://lime.software/project/1.0.3" xmlns:config="http://lime.software/project/1.0.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://lime.software/project/1.0.3 http://lime.software/xsd/project-1.0.3.xsd">
 	<!-- _________________________ Application Settings _________________________ -->
 
@@ -29,6 +29,13 @@
 
 	<!--Mobile-specific-->
 	<window if="mobile" orientation="landscape" fullscreen="true" width="0" height="0" resizable="false"/>
+
+	<!--Android-specific-->
+	<section if="android">
+		<config:android target-sdk-version="29" />
+		<config:android minimum-sdk-version="21" />
+		<config:android install-location="auto" />
+	</section>
 
 	<!--Switch-specific-->
 	<window if="switch" orientation="landscape" fullscreen="true" width="0" height="0" resizable="true" />
@@ -72,7 +79,7 @@
 	<assets path="assets/week1"    library="week1"    exclude="*.mp3" unless="web"/>
 
 	<assets path="assets/videos" exclude="*.mp3" if="web"/>
-	<assets path="assets/videos" exclude="*.ogg" unless="web"/>
+	<assets path="assets/videos" exclude="*.ogg" unless="web || mobile"/>
 
 	<assets path="plugins/" rename='' if="windows"/>
 	<assets path="dlls/" rename='' if="windows"/>
@@ -100,13 +107,13 @@
 	<haxelib name="hscript" />
 
 	<haxelib name="actuate" />
-	<haxelib name="extension-webm"/> <!-- Make sure to use https://github.com/KadeDev/extension-webm/ -->
+	<haxelib name="extension-webm" if="desktop"/> <!-- Make sure to use https://github.com/KadeDev/extension-webm/ -->
 
 	<!--In case you want to use the ui package-->
 	<haxelib name="flixel-ui" />
 	<haxelib name="newgrounds"/>
 	<haxelib name="faxe" if='switch'/>
-	<haxelib name="polymod"/>
+	<haxelib name="polymod" if="desktop"/>
 	<haxelib name="discord_rpc" if="windows"/>
 	<haxelib name="linc_luajit" if="windows"/>
 
@@ -166,5 +173,13 @@
 
 	<!-- <haxedef name="SKIP_TO_PLAYSTATE" if="debug" /> -->
 	<haxedef name="NG_LOGIN" if="newgrounds" />
+
+	<!-- ______________________________ Mobile ______________________________ -->
+
+	<!--Enables the on-screen controls (source/touch). Add -DMOBILE_UI to test them on desktop too.-->
+	<haxedef name="MOBILE_UI" if="mobile" />
+
+	<!--The engine has a lot of trace() calls in hot paths; on phones they only cost time (logcat)-->
+	<haxedef name="no-traces" if="mobile" unless="debug" />
 	
 </project>
